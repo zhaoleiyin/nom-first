@@ -194,8 +194,8 @@ footer .cp{margin-left:auto;opacity:.6;font-size:14px}
 
 <footer>
 <div class="wrap in">
-<a href="privacy.html" data-i="privacy" data-h="1">Privacy Policy</a>
-<a href="privacy.html" data-i="support" data-h="1">Support</a>
+<a href="privacy.html" data-i="privacy" data-h="privacy.html">Privacy Policy</a>
+<a href="support.html" data-i="support" data-h="support.html">Support</a>
 <a href="mailto:zyin.apps@gmail.com">zyin.apps@gmail.com</a>
 <span class="cp">© 2026 Nom First</span>
 </div>
@@ -207,7 +207,7 @@ var sel=document.getElementById('lang');
 function show(c){
   if(!D[c]) c='en';
   document.querySelectorAll('[data-i]').forEach(function(e){var v=D[c][e.getAttribute('data-i')];if(v!=null)e.textContent=v;});
-  document.querySelectorAll('a[data-h]').forEach(function(a){a.setAttribute('href','privacy.html'+(c==='en'?'':'#'+c));});
+  document.querySelectorAll('a[data-h]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-h')+(c==='en'?'':'#'+c));});
   document.documentElement.lang=c; sel.value=c;
 }
 sel.addEventListener('change',function(){show(sel.value);try{history.replaceState(null,'',sel.value==='en'?location.pathname:'#'+sel.value);}catch(e){}});
